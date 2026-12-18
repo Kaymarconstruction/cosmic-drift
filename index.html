@@ -76,7 +76,7 @@ function loadAll() {
   return Promise.all(Object.keys(ASSET_FILES).map(k => new Promise((res, rej) => {
     const im = new Image();
     im.onload = () => { IMG[k] = im; res(); };
-    im.onerror = () => rej(new Error('Failed to load ' + ASSET_FILES[key]));
+    im.onerror = () => rej(new Error('Failed to load ' + ASSET_FILES[k]));
     im.src = assetURL(k);
   })));
 }
@@ -191,15 +191,21 @@ const Snd = {
     this.musicTimer = setInterval(() => this.schedule(), 60);
   },
   setMuted(m) { this.muted = m; if (this.master) this.master.gain.value = m ? 0 : 0.5; document.getElementById('bMute').textContent = 'SOUND: ' + (m ? 'OFF' : 'ON'); },
+  voiceOk() {
+    if (!this.ctx) return false;
+    const t = this.ctx.currentTime;
+    if (!this.vw || t - this.vw > 0.1) { this.vw = t; this.vn = 0; }
+    return ++this.vn <= 14;
+  },
   tone(f0, f1, dur, type, vol, delay) {
-    if (!this.ctx) return; const t = this.ctx.currentTime + (delay || 0);
+    if (!this.ctx || !this.voiceOk()) return; const t = this.ctx.currentTime + (delay || 0);
     const o = this.ctx.createOscillator(), g = this.ctx.createGain();
     o.type = type || 'square'; o.frequency.setValueAtTime(f0, t); o.frequency.exponentialRampToValueAtTime(Math.max(20, f1), t + dur);
     g.gain.setValueAtTime(vol || 0.2, t); g.gain.exponentialRampToValueAtTime(0.001, t + dur);
     o.connect(g); g.connect(this.master); o.start(t); o.stop(t + dur + 0.02);
   },
   noise(dur, vol, delay, lp) {
-    if (!this.ctx) return; const t = this.ctx.currentTime + (delay || 0);
+    if (!this.ctx || !this.voiceOk()) return; const t = this.ctx.currentTime + (delay || 0);
     const n = Math.floor(this.ctx.sampleRate * dur), buf = this.ctx.createBuffer(1, n, this.ctx.sampleRate), d = buf.getChannelData(0);
     for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / n);
     const s = this.ctx.createBufferSource(); s.buffer = buf; const g = this.ctx.createGain(); g.gain.value = vol || 0.3;
@@ -533,6 +539,7 @@ function updateEnemies(dt) {
   }
 }
 function enemyFire(e) {
+  const L = curLevel();
   const dx = P.x - e.x, dy = P.y - e.y, d = Math.hypot(dx, dy) || 1;
   const sp = (95 + L.n * 8) * L.shotSpd;
   if (e.type === 'eye') eshots.push({ x: e.x, y: e.y + 10, vx: dx / d * sp * 1.15, vy: Math.abs(dy / d) * sp * 1.15, kind: 'dart' });
@@ -731,6 +738,10 @@ function update(dt) {
   // particles always
   for (const p of parts) { p.x += p.vx * dt; p.y += p.vy * dt; p.vx *= 0.96; p.vy *= 0.96; p.life -= dt; }
   parts = parts.filter(p => p.life > 0);
+  if (parts.length > 600) parts.splice(0, parts.length - 600);
+  if (fx.length > 80) fx.splice(0, fx.length - 80);
+  if (pops.length > 40) pops.splice(0, pops.length - 40);
+  if (eshots.length > 160) eshots.splice(0, eshots.length - 160);
   for (const f of fx) f.t += dt;
   fx = fx.filter(f => f.type === 'bomb' ? f.t < 0.6 : f.t < f.n / f.fps);
   for (const p of pops) { p.t += dt; p.y -= 18 * dt; }
@@ -1349,11 +1360,22 @@ let last = performance.now(), acc = 0;
 const STEP = 1 / 60;
 let fpsCount = 0, fpsTime = 0; G.fps = 60;
 function frame(now) {
-  let dt = (now - last) / 1000; last = now; if (dt > 0.25) dt = 0.25;
+  let dt = (now - last) / 1000; last = now; if (!(dt >= 0)) dt = 0; if (dt > 0.25) dt = 0.25;
   acc += dt;
-  while (acc >= STEP) { update(STEP); acc -= STEP; }
-  fpsCount++; fpsTime += dt; if (fpsTime >= 1) { G.fps = fpsCount / fpsTime; fpsCount = 0; fpsTime = 0; }
-  render(); present();
+  let steps = 0;
+  try {
+    while (acc >= STEP && steps < 8) { update(STEP); acc -= STEP; steps++; }
+    if (steps >= 8) acc = 0; // never let a slow frame spiral into a catch-up loop
+    fpsCount++; fpsTime += dt; if (fpsTime >= 1) { G.fps = fpsCount / fpsTime; fpsCount = 0; fpsTime = 0; }
+    render(); present();
+  } catch (err) {
+    // keep the loop alive instead of freezing the game; log once per distinct message
+    G.errCount = (G.errCount || 0) + 1;
+    if (!G.errSeen) G.errSeen = {};
+    const m = String(err && err.message || err);
+    if (!G.errSeen[m]) { G.errSeen[m] = true; console.error('Cosmic Drift recovered from error:', err); }
+    acc = 0;
+  }
   requestAnimationFrame(frame);
 }
 
