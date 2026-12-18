@@ -1,0 +1,632 @@
+{
+  "game": "Cosmic Drift",
+  "version": "v2",
+  "date": "2026-12-18",
+  "series": "Chipee Originals 4-Game Retro Handheld Lineup",
+  "targetHardware": {
+    "device": "WT32-SC01 Plus",
+    "resolution": {
+      "width": 480,
+      "height": 320,
+      "orientation": "landscape"
+    },
+    "pixelFormat": "RGB565",
+    "colorKey": "#000000",
+    "targetFps": 60
+  },
+  "palette": {
+    "file": "palette.json",
+    "gpl": "palette.gpl",
+    "colorCount": 34,
+    "rgb565Exact": true
+  },
+  "sprites": {
+    "player_saucer": {
+      "file": "player_saucer.png",
+      "width": 384,
+      "height": 48,
+      "frameWidth": 48,
+      "frameHeight": 48,
+      "frameCount": 8,
+      "anchor": {
+        "x": 24,
+        "y": 24
+      },
+      "hitbox": {
+        "x": -12,
+        "y": -10,
+        "w": 24,
+        "h": 20
+      },
+      "animations": {
+        "idle": {
+          "frames": [
+            0,
+            1
+          ],
+          "fps": 8,
+          "loop": true
+        },
+        "bank_left": {
+          "frames": [
+            2,
+            3
+          ],
+          "fps": 8,
+          "loop": true
+        },
+        "bank_right": {
+          "frames": [
+            4,
+            5
+          ],
+          "fps": 8,
+          "loop": true
+        },
+        "fire": {
+          "frames": [
+            6
+          ],
+          "fps": 12,
+          "loop": false
+        },
+        "hurt": {
+          "frames": [
+            7
+          ],
+          "fps": 10,
+          "loop": false
+        }
+      }
+    },
+    "player_explosion": {
+      "file": "player_explosion.png",
+      "width": 256,
+      "height": 64,
+      "frameWidth": 64,
+      "frameHeight": 64,
+      "frameCount": 4,
+      "anchor": {
+        "x": 32,
+        "y": 32
+      },
+      "animations": {
+        "explode": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "fps": 10,
+          "loop": false
+        }
+      }
+    },
+    "enemy_grunt_shroom": {
+      "file": "enemy_grunt_shroom.png",
+      "width": 128,
+      "height": 32,
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "frameCount": 4,
+      "anchor": {
+        "x": 16,
+        "y": 16
+      },
+      "hitbox": {
+        "x": -11,
+        "y": -10,
+        "w": 22,
+        "h": 20
+      },
+      "hp": 1,
+      "score": 100,
+      "animations": {
+        "pulse": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "fps": 6,
+          "loop": true
+        }
+      }
+    },
+    "enemy_diver_eye": {
+      "file": "enemy_diver_eye.png",
+      "width": 128,
+      "height": 32,
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "frameCount": 4,
+      "anchor": {
+        "x": 16,
+        "y": 16
+      },
+      "hitbox": {
+        "x": -12,
+        "y": -9,
+        "w": 24,
+        "h": 18
+      },
+      "hp": 1,
+      "score": 250,
+      "animations": {
+        "flap": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "fps": 10,
+          "loop": true
+        }
+      }
+    },
+    "enemy_tank_crystal": {
+      "file": "enemy_tank_crystal.png",
+      "width": 128,
+      "height": 32,
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "frameCount": 4,
+      "anchor": {
+        "x": 16,
+        "y": 16
+      },
+      "hitbox": {
+        "x": -12,
+        "y": -11,
+        "w": 24,
+        "h": 22
+      },
+      "hp": 2,
+      "score": 500,
+      "animations": {
+        "pristine": {
+          "frames": [
+            0,
+            1
+          ],
+          "fps": 6,
+          "loop": true
+        },
+        "damaged": {
+          "frames": [
+            2,
+            3
+          ],
+          "fps": 8,
+          "loop": true
+        }
+      }
+    },
+    "boss_mothership": {
+      "file": "boss_mothership.png",
+      "width": 384,
+      "height": 96,
+      "frameWidth": 96,
+      "frameHeight": 96,
+      "frameCount": 4,
+      "anchor": {
+        "x": 48,
+        "y": 48
+      },
+      "hitbox": {
+        "x": -38,
+        "y": -26,
+        "w": 76,
+        "h": 52
+      },
+      "weakpointHitbox": {
+        "x": -14,
+        "y": -16,
+        "w": 28,
+        "h": 28
+      },
+      "hp": 30,
+      "score": 2500,
+      "animations": {
+        "hover_charge": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "fps": 6,
+          "loop": true
+        }
+      }
+    },
+    "projectiles_fx": {
+      "file": "projectiles_fx.png",
+      "width": 128,
+      "height": 64,
+      "cellWidth": 16,
+      "cellHeight": 16,
+      "cols": 8,
+      "rows": 4,
+      "cells": {
+        "player_lime_bolt": {
+          "row": 0,
+          "cols": [
+            0,
+            1
+          ],
+          "hitbox": {
+            "x": -3,
+            "y": -6,
+            "w": 6,
+            "h": 12
+          }
+        },
+        "player_spread_cyan": {
+          "row": 0,
+          "cols": [
+            2,
+            3
+          ],
+          "hitbox": {
+            "x": -5,
+            "y": -6,
+            "w": 10,
+            "h": 12
+          }
+        },
+        "player_super_magenta": {
+          "row": 0,
+          "cols": [
+            4,
+            5
+          ],
+          "hitbox": {
+            "x": -5,
+            "y": -7,
+            "w": 10,
+            "h": 14
+          }
+        },
+        "player_muzzle_flash": {
+          "row": 0,
+          "cols": [
+            6,
+            7
+          ]
+        },
+        "enemy_orange_orb": {
+          "row": 1,
+          "cols": [
+            0,
+            1
+          ],
+          "hitbox": {
+            "x": -4,
+            "y": -4,
+            "w": 8,
+            "h": 8
+          }
+        },
+        "enemy_magenta_dart": {
+          "row": 1,
+          "cols": [
+            2,
+            3
+          ],
+          "hitbox": {
+            "x": -3,
+            "y": -6,
+            "w": 6,
+            "h": 12
+          }
+        },
+        "boss_homing_ring": {
+          "row": 1,
+          "cols": [
+            4,
+            5
+          ],
+          "hitbox": {
+            "x": -5,
+            "y": -5,
+            "w": 10,
+            "h": 10
+          }
+        },
+        "hit_spark": {
+          "row": 1,
+          "cols": [
+            6,
+            7
+          ]
+        },
+        "tractor_beam": {
+          "row": 2,
+          "cols": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "tileableY": true
+        },
+        "shield_shimmer": {
+          "row": 2,
+          "cols": [
+            4,
+            5,
+            6,
+            7
+          ]
+        },
+        "thruster_puff": {
+          "row": 3,
+          "cols": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        "score_pop_100": {
+          "row": 3,
+          "cols": [
+            4
+          ]
+        },
+        "score_pop_250": {
+          "row": 3,
+          "cols": [
+            5
+          ]
+        },
+        "score_pop_500": {
+          "row": 3,
+          "cols": [
+            6
+          ]
+        },
+        "score_pop_x2": {
+          "row": 3,
+          "cols": [
+            7
+          ]
+        }
+      }
+    },
+    "powerups": {
+      "file": "powerups.png",
+      "width": 96,
+      "height": 24,
+      "frameWidth": 24,
+      "frameHeight": 24,
+      "frameCount": 4,
+      "anchor": {
+        "x": 12,
+        "y": 12
+      },
+      "hitbox": {
+        "x": -10,
+        "y": -10,
+        "w": 20,
+        "h": 20
+      },
+      "types": [
+        {
+          "frame": 0,
+          "id": "spread_shot",
+          "label": "Spread Shot"
+        },
+        {
+          "frame": 1,
+          "id": "shield_bubble",
+          "label": "Shield Bubble"
+        },
+        {
+          "frame": 2,
+          "id": "rapid_lime",
+          "label": "Rapid Lime Laser"
+        },
+        {
+          "frame": 3,
+          "id": "one_up",
+          "label": "1UP Mini-Alien"
+        }
+      ]
+    },
+    "enemy_explosion": {
+      "file": "enemy_explosion.png",
+      "width": 128,
+      "height": 32,
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "frameCount": 4,
+      "anchor": {
+        "x": 16,
+        "y": 16
+      },
+      "animations": {
+        "pop": {
+          "frames": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "fps": 12,
+          "loop": false
+        }
+      }
+    },
+    "title_logo": {
+      "file": "title_logo.png",
+      "width": 320,
+      "height": 96,
+      "anchor": {
+        "x": 160,
+        "y": 48
+      }
+    },
+    "hud_ui": {
+      "file": "hud_ui.png",
+      "width": 192,
+      "height": 64,
+      "regions": {
+        "life_alien": {
+          "x": 0,
+          "y": 0,
+          "w": 16,
+          "h": 16
+        },
+        "shield_pip_full": {
+          "x": 16,
+          "y": 0,
+          "w": 16,
+          "h": 16
+        },
+        "shield_pip_empty": {
+          "x": 32,
+          "y": 0,
+          "w": 16,
+          "h": 16
+        },
+        "wave_flag": {
+          "x": 48,
+          "y": 0,
+          "w": 16,
+          "h": 16
+        },
+        "boss_wave_skull": {
+          "x": 64,
+          "y": 0,
+          "w": 16,
+          "h": 16
+        },
+        "icon_spread": {
+          "x": 80,
+          "y": 0,
+          "w": 16,
+          "h": 16
+        },
+        "icon_rapid": {
+          "x": 96,
+          "y": 0,
+          "w": 16,
+          "h": 16
+        },
+        "icon_1up_star": {
+          "x": 112,
+          "y": 0,
+          "w": 16,
+          "h": 16
+        },
+        "icon_score_gem": {
+          "x": 128,
+          "y": 0,
+          "w": 16,
+          "h": 16
+        },
+        "icon_hiscore_crown": {
+          "x": 144,
+          "y": 0,
+          "w": 16,
+          "h": 16
+        },
+        "icon_audio_on": {
+          "x": 160,
+          "y": 0,
+          "w": 16,
+          "h": 16
+        },
+        "icon_pause": {
+          "x": 176,
+          "y": 0,
+          "w": 16,
+          "h": 16
+        },
+        "boss_hp_frame": {
+          "x": 0,
+          "y": 16,
+          "w": 96,
+          "h": 16
+        },
+        "boss_hp_fill": {
+          "x": 96,
+          "y": 16,
+          "w": 96,
+          "h": 16
+        },
+        "badge_score": {
+          "x": 0,
+          "y": 32,
+          "w": 64,
+          "h": 16
+        },
+        "badge_wave": {
+          "x": 64,
+          "y": 32,
+          "w": 64,
+          "h": 16
+        },
+        "badge_boss": {
+          "x": 128,
+          "y": 32,
+          "w": 64,
+          "h": 16
+        },
+        "digits_0_to_9_x_plus": {
+          "x": 0,
+          "y": 48,
+          "w": 96,
+          "h": 16,
+          "cellW": 8,
+          "cellH": 16,
+          "charset": "0123456789x+"
+        },
+        "badge_hiscore": {
+          "x": 96,
+          "y": 48,
+          "w": 96,
+          "h": 16
+        }
+      }
+    }
+  },
+  "parallax": [
+    {
+      "id": "layer0_stars",
+      "file": "bg_space_layer0_stars.png",
+      "width": 480,
+      "height": 320,
+      "opaque": true,
+      "scrollAxis": "vertical_down",
+      "scrollSpeedPxPerSec": 12,
+      "seamlessY": true
+    },
+    {
+      "id": "layer1_planets",
+      "file": "bg_space_layer1_planets.png",
+      "width": 480,
+      "height": 320,
+      "opaque": false,
+      "scrollAxis": "vertical_down",
+      "scrollSpeedPxPerSec": 26,
+      "seamlessY": true
+    },
+    {
+      "id": "layer2_debris",
+      "file": "bg_space_layer2_debris.png",
+      "width": 480,
+      "height": 320,
+      "opaque": false,
+      "scrollAxis": "vertical_down",
+      "scrollSpeedPxPerSec": 54,
+      "seamlessY": true
+    }
+  ],
+  "pipeline": "Sk8 Spl@ v4-standard (reference-matched glossy illustration -> flood-fill isolate -> block-median downscale -> 34-colour RGB565 palette lock -> 1px ink outline)"
+}
